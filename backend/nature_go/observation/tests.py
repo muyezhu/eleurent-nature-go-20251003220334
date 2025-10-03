@@ -41,7 +41,7 @@ class DeleteSpeciesIllustrationsCommandTest(TestCase):
 
     def test_delete_illustrations_command(self):
         # Call the management command
-        call_command('delete_species_illustrations')
+        call_command('delete_content', illustrations=True, illustrations_transparent=True)
 
         # Refresh the species object from the database
         self.species.refresh_from_db()
@@ -103,7 +103,7 @@ class DeleteSpeciesDescriptionQuizCommandTest(TestCase): # Renamed class
         self.assertEqual(MultipleChoiceQuestion.objects.filter(species=self.species2).count(), 2)
 
         # Run the management command
-        call_command('delete_species_description_quiz') # Updated command name
+        call_command('delete_content', descriptions=True, questions=True)
 
         # Assert that descriptions are cleared
         self.species1.refresh_from_db()
